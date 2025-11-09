@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minha Preta Rara — Amor em Vermelho</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#040204; /* quase preto */
+      --panel:#0b0b0d;
+      --accent:#ff1f4b; /* vermelho vivo */
+      --accent-2:#ff6f93; /* tom rosa para gradiente */
+      --muted:#bdb7b7;
+      --glass:rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#0a0006 120%);color:#fff;font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased}
+
+    /* Page layout */
+    header{position:fixed;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:12px 28px;z-index:80;background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.12));backdrop-filter:blur(6px)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:18px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+
+    main{margin-top:72px}
+    section{min-height:100vh;display:grid;place-items:center;padding:48px;position:relative;overflow:hidden}
+
+    /* Fullscreen slides */
+    .slide{width:100%;height:100%;background-size:cover;background-position:center;position:relative}
+    .dark-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.28));}
+    .slide-inner{position:relative;z-index:4;max-width:1100px;margin:0 auto;padding:48px;display:flex;gap:32px;align-items:flex-end}
+    .text-box{background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:28px;border-radius:16px;backdrop-filter:blur(6px);box-shadow:0 12px 40px rgba(0,0,0,0.6);max-width:720px}
+    .eyebrow{color:var(--accent);font-weight:800;letter-spacing:1px}
+    h1{font-family:'Playfair Display', serif;font-size:clamp(30px,5vw,56px);margin:8px 0 12px;color:#fff}
+    p.lead{color:var(--muted);margin:0;font-size:18px}
+
+    /* small gallery and cards */
+    .mini-gallery{display:flex;gap:18px;margin-top:28px}
+    .card{width:320px;height:420px;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,0.6);position:relative}
+    .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.9,.3,1)}
+    .card:hover img{transform:scale(1.06)}
+    .card .caption{position:absolute;left:14px;bottom:14px;padding:12px 14px;background:linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.1));border-radius:10px}
+    .card .caption h3{margin:0;font-size:18px}
+    .card .caption p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    /* Hearts layer */
+    .hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+    .heart{position:absolute;transform:rotate(45deg);border-radius:4px;background:var(--accent);width:20px;height:20px;opacity:0;filter:drop-shadow(0 6px 12px rgba(255,31,75,0.18));animation:rise 7s linear forwards}
+    .heart:before,.heart:after{content:'';position:absolute;background:var(--accent);width:20px;height:20px;border-radius:50%}
+    .heart:before{top:-10px;left:0}
+    .heart:after{top:0;left:-10px}
+    @keyframes rise{0%{opacity:0;transform:translateY(30vh) scale(.6) rotate(45deg)}10%{opacity:1}100%{opacity:0;transform:translateY(-50vh) scale(1.25) rotate(45deg)}}
+
+    /* Floating music control */
+    .music-bar{position:fixed;right:28px;bottom:28px;background:linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.2));padding:12px;border-radius:14px;display:flex;align-items:center;gap:12px;z-index:90;border:1px solid rgba(255,255,255,0.04)}
+    .music-btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;padding:10px 14px;border-radius:10px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 8px 22px rgba(255,31,75,0.18)}
+    .music-info{font-size:13px;color:var(--muted)}
+
+    /* footer */
+    footer{padding:36px;text-align:center;color:var(--muted);background:linear-gradient(180deg,transparent,rgba(0,0,0,0.25))}
+
+    /* responsive tweaks */
+    @media (max-width:900px){
+      .card{width:240px;height:340px}
+      .slide-inner{flex-direction:column;align-items:flex-start}
+      .music-bar{right:14px;bottom:14px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">❤</div>
+      <div>
+        <div style="font-weight:900;letter-spacing:0.6px">Minha Preta Rara</div>
+        <div style="font-size:12px;color:var(--muted)">Amor em vermelho</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#s1">Início</a>
+      <a href="#s2">Momentos</a>
+      <a href="#s3">Palavras</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Slide 1 -->
+    <section id="s1" class="slide" style="background-image:url('IMG_1077.jpg')">
+      <div class="dark-overlay"></div>
+      <div class="slide-inner">
+        <div class="text-box">
+          <div class="eyebrow">Minha Preta Rara</div>
+          <h1>Tu és o fogo que aquece meu mundo.</h1>
+          <p class="lead">Teu sorriso acende a cidade inteira dentro de mim. Em cada batida, seu nome — em cada verso, você.</p>
+
+          <div class="mini-gallery" style="margin-top:18px">
+            <div class="card">
+              <img src="IMG_1077.jpg" alt="Minha Preta Rara sorrindo">
+              <div class="caption"><h3>Teu sorriso</h3><p>Meu farol nas noites sem fim.</p></div>
+            </div>
+            <div class="card">
+              <img src="IMG_1083.jpg" alt="Nosso abraço">
+              <div class="caption"><h3>Nosso abraço</h3><p>Onde eu encontro paz e calor.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hearts" id="hearts1" aria-hidden="true"></div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section id="s2" class="slide" style="background-image:url('IMG_1083.jpg')">
+      <div class="dark-overlay"></div>
+      <div class="slide-inner">
+        <div class="text-box">
+          <div class="eyebrow">Meu Aconchego</div>
+          <h1>Você transforma silêncio em canção.</h1>
+          <p class="lead">Prometo cuidar do teu riso, secar tuas lágrimas e celebrar cada vitória — grande ou pequena.</p>
+
+          <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+            <div style="background:var(--panel);padding:12px;border-radius:12px;min-width:180px">
+              <strong>Pequenas declarações</strong>
+              <p style="margin:6px 0 0;color:var(--muted);font-size:14px">Teu jeito me ensina a ser melhor todo dia.</p>
+            </div>
+            <div style="background:var(--panel);padding:12px;border-radius:12px;min-width:180px">
+              <strong>Promessas</strong>
+              <p style="margin:6px 0 0;color:var(--muted);font-size:14px">Sempre terás o meu cuidado e presença.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hearts" id="hearts2" aria-hidden="true"></div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section id="s3" style="background:linear-gradient(180deg, rgba(10,0,0,0.45), rgba(0,0,0,0.7))">
+      <div style="max-width:900px;text-align:center;padding:28px">
+        <h1 style="font-family:'Playfair Display', serif;color:var(--accent);margin-bottom:8px">Palavras que guardo</h1>
+        <p style="color:var(--muted);font-size:18px">Você é a canção que eu repito com orgulho — PRETA RARA no meu peito e na minha vida. Cada gesto teu vira lembrança eterna.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px">
+          <div style="background:var(--panel);padding:18px;border-radius:12px;backdrop-filter:blur(6px)">
+            <h3 style="margin:0 0 8px">Teu sorriso</h3>
+            <p style="margin:0;color:var(--muted)">A luz que guia meus dias.</p>
+          </div>
+          <div style="background:var(--panel);padding:18px;border-radius:12px;backdrop-filter:blur(6px)">
+            <h3 style="margin:0 0 8px">Teu abraço</h3>
+            <p style="margin:0;color:var(--muted)">Meu refúgio e calmaria.</p>
+          </div>
+          <div style="background:var(--panel);padding:18px;border-radius:12px;backdrop-filter:blur(6px)">
+            <h3 style="margin:0 0 8px">Teu nome</h3>
+            <p style="margin:0;color:var(--muted)">O único som que acalma minha alma.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating music control -->
+  <div class="music-bar" role="region" aria-label="Player de música">
+    <div style="min-width:200px">
+      <div class="music-info">Tocando</div>
+      <div style="font-weight:800">PRETA RARA — MC CABELINHO</div>
+    </div>
+    <div>
+      <button class="music-btn" id="togglePlay" aria-pressed="false">Play</button>
+    </div>
+    <div style="width:320px;overflow:hidden;border-radius:10px">
+      <iframe id="spotifyIframe" src="https://open.spotify.com/embed/track/0BSfQdCd5lZPgTQL70DsYV?utm_source=generator" width="320" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowtransparency="true"></iframe>
+    </div>
+  </div>
+
+  <footer>Feito com paixão. Coloque as imagens <strong>IMG_1077.jpg</strong> e <strong>IMG_1083.jpg</strong> na mesma pasta deste arquivo.</footer>
+
+  <script>
+    // Hearts generator
+    function spawnHearts(containerId, count){
+      const container = document.getElementById(containerId);
+      for(let i=0;i<count;i++){
+        const el = document.createElement('div');
+        el.className='heart';
+        const size = 12 + Math.random()*36;
+        el.style.width = size + 'px'; el.style.height = size + 'px';
+        el.style.left = Math.random()*100 + '%';
+        el.style.bottom = (-10 - Math.random()*30) + '%';
+        el.style.animationDuration = (5 + Math.random()*6) + 's';
+        container.appendChild(el);
+        setTimeout(()=>{ el.remove(); }, 12000);
+      }
+    }
+    setInterval(()=>{ spawnHearts('hearts1',6); spawnHearts('hearts2',6); }, 1700);
+    spawnHearts('hearts1',12); spawnHearts('hearts2',12);
+
+    // Smooth keyboard scrolling between sections
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowDown') window.scrollBy({top:window.innerHeight,behavior:'smooth'});
+      if(e.key === 'ArrowUp') window.scrollBy({top:-window.innerHeight,behavior:'smooth'});
+    });
+
+    // Play button behaviour: we cannot control Spotify iframe playback by JS due to cross-origin.
+    // Strategy: toggle button label and try to open spotify: URI to prompt native app (best effort).
+    const toggle = document.getElementById('togglePlay');
+    const iframe = document.getElementById('spotifyIframe');
+    let playing=false;
+    toggle.addEventListener('click', ()=>{
+      playing = !playing;
+      toggle.textContent = playing ? 'Pause' : 'Play';
+      toggle.setAttribute('aria-pressed', playing);
+      // focus iframe to register user gesture, then try to open URI
+      iframe.focus();
+      if(playing){
+        try{ window.open('spotify:track:0BSfQdCd5lZPgTQL70DsYV', '_blank'); }catch(e){}
+      }
+    });
+
+    // Gentle autoplay guidance: try to play an empty AudioContext to prompt gesture
+    window.addEventListener('click', ()=>{
+      try{
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        if(ac.state === 'suspended') ac.resume();
+        // no audio produced — this is just to make browsers consider us-interaction
+      }catch(e){}
+    }, {once:true});
+
+    // Informational console note
+    console.info('Nota: navegadores modernos geralmente bloqueiam autoplay com som. Use o botão Play ou clique no player para ativar a reprodução.');
+  </script>
+</body>
+</html>
